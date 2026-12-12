@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 COPY . /app
 
-# Install litserve and requirements
-RUN pip install --no-cache-dir litserve==0.2.11 -r requirements.txt
+# Install requirements (litserve version is pinned there)
+RUN pip install --no-cache-dir -r requirements.txt
 EXPOSE 8000
 CMD ["python", "/app/server.py"]

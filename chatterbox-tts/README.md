@@ -15,7 +15,7 @@ A high-performance Text-to-Speech API using [Chatterbox TTS](https://huggingface
 - **Voice Cloning**: Support for zero-shot voice cloning with reference audio
 - **Emotion Control**: Built-in exaggeration/intensity control for expressive speech
 - **Fast Inference**: Optimized with LitServe for high-performance serving
-- **Flexible Input**: Support for both file paths and base64 encoded audio
+- **Flexible Input**: Support for both URLs and base64 encoded audio
 - **MIT Licensed**: Open source and free to use
 
 ## Installation
@@ -51,8 +51,8 @@ python client.py --text "Excited speech!" --audio-prompt reference.wav --cfg 0.3
 ```
 
 **Client Options:**
-- `text`: Text to synthesize (required)
-- `--audio-prompt`: Audio file path for voice cloning (optional)
+- `--text`: Text to synthesize (required)
+- `--audio-prompt`: Local audio file for voice cloning (optional; the client sends it as base64)
 - `--output`, `-o`: Output file path (default: output.wav)
 - `--play`: Play audio after generation
 - `--exaggeration`: Emotion level 0.0-1.0 (default: 0.5)
@@ -80,12 +80,12 @@ with open("output.wav", "wb") as f:
     f.write(response.content)
 ```
 
-#### Voice Cloning with Audio File
+#### Voice Cloning with Audio URL
 
 ```python
 data = {
     "text": "This will sound like the reference speaker!",
-    "audio_prompt": "path/to/reference/audio.wav",
+    "audio_prompt": "https://example.com/reference/audio.wav",
     "exaggeration": 0.7,
     "cfg": 0.3
 }
@@ -116,7 +116,7 @@ response = requests.post(url, json=data)
 ### Request Parameters
 
 - **text** (required): The text to synthesize
-- **audio_prompt** (optional): File path, URL, or base64 encoded reference audio for voice cloning
+- **audio_prompt** (optional): URL (http/https) or base64 encoded reference audio for voice cloning
 - **exaggeration** (optional, default 0.5): Controls emotion intensity (0.0-1.0)
 - **cfg** (optional, default 0.5): Controls generation quality and pacing
 - **temperature** (optional, default 0.8): Controls speech rate and variability
@@ -136,13 +136,13 @@ response = requests.post(url, json=data)
 Run the test client to verify all functionality:
 
 ```bash
-python client.py
+bash test.sh
 ```
 
-This will test:
+This runs a basic text-to-speech request. The full suite would cover:
 - Basic text-to-speech
 - Expressive speech with high exaggeration
-- Voice cloning with file paths
+- Voice cloning with URLs
 - Voice cloning with base64 audio
 - Error handling
 
