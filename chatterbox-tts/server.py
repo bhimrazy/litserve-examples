@@ -15,9 +15,7 @@ class TTSRequest(BaseModel):
     text: str = Field(
         ..., min_length=1, max_length=500, description="Input text to synthesize"
     )
-    audio_prompt: str | None = Field(
-        None, description="Base64 audio, URL, or file path"
-    )
+    audio_prompt: str | None = Field(None, description="Base64 audio or http/https URL")
     exaggeration: float = Field(0.5, ge=0.0, le=1.0)
     cfg: float = Field(0.5, ge=0.0, le=1.0)
     temperature: float = Field(0.8, ge=0.0, le=1.0)
@@ -60,8 +58,9 @@ class TTSRequest(BaseModel):
                 tmp_file.write(decoded)
             return tmp_file.name
 
-        # Assume local file path
-        return self.audio_prompt
+        # Unreachable: the validator only lets URLs and base64 through.
+        # Local paths are not accepted, so clients can't make the server read its files.
+        raise ValueError("audio_prompt must be a base64 string or http/https URL")
 
 
 class ChatterboxTTSAPI(LitAPI):

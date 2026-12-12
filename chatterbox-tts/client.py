@@ -31,7 +31,7 @@ def play_audio(file_path):
 
 def main():
     parser = argparse.ArgumentParser(description="Chatterbox TTS Client")
-    parser.add_argument("--text", help="Text to synthesize")
+    parser.add_argument("--text", required=True, help="Text to synthesize (required)")
     parser.add_argument(
         "--audio-prompt", help="Audio prompt file path for voice cloning (optional)"
     )
