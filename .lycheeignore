@@ -3,3 +3,6 @@
 # in a browser. Verify with: curl -o /dev/null -w '%{http_code}' \
 #   https://github.com/pytorch/pytorch/stargazers  ->  404
 https://github.com/.*/stargazers
+
+# Lightning Studio and template links return 302 to bots, so they cannot be verified.
+lightning\.ai/[^/]+/(studios|templates)/
